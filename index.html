@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EBN TV UG | Watch</title>
+<style>
+:root{--gold:#d5af37;--gold2:#f5d76e;--bg:#090909;--panel:#191919;--muted:#bbb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at top,#30270d,#090909 65%);color:#f5f5f5;font-family:Arial,sans-serif}
+header{text-align:center;padding:36px 16px 20px}.brand{color:var(--gold2);letter-spacing:3px;font-size:12px;border:1px solid var(--gold);border-radius:30px;padding:8px 14px;display:inline-block}
+h1{color:var(--gold2);font-size:clamp(36px,7vw,58px);margin:14px 0 5px}h2{color:var(--gold);margin-top:0}
+nav{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;padding:0 12px 22px}
+main{width:min(1000px,94%);margin:auto}.panel{display:none;background:#171717;border:1px solid #80691f;border-radius:16px;padding:24px;margin-bottom:30px}.panel.active{display:block}
+button,input{padding:12px;border-radius:8px;font-size:15px}button{border:1px solid var(--gold2);background:linear-gradient(90deg,#9d7410,#f2d35c);font-weight:bold;cursor:pointer;color:#111}
+button.alt{background:transparent;color:var(--gold2);border-color:var(--gold)}nav button{padding:10px 16px}
+input{display:block;width:100%;background:#0d0d0d;border:1px solid var(--gold);color:white;margin:7px 0 14px}
+label{display:block;color:var(--gold2);font-weight:bold;margin-top:10px}.form{max-width:440px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.card{background:#101010;border:1px solid #66531b;border-radius:12px;padding:16px}
+.card h3{color:var(--gold2);margin-top:0}.muted{color:var(--muted);line-height:1.5}
+video{width:100%;border-radius:9px;background:#000;margin:8px 0;aspect-ratio:16/9}
+.note{padding:12px;border:1px solid var(--gold);border-radius:8px;color:var(--gold2);margin:12px 0;display:none;overflow-wrap:anywhere}.note.show{display:block}
+.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{flex:1;min-width:130px}
+footer{text-align:center;color:#999;padding:24px;font-size:13px}
+@media(max-width:520px){.panel{padding:17px}nav button{flex:1}}
+</style>
+</head>
+<body>
+<header><span class="brand">ELIAS BROADCASTING NETWORK</span><h1>EBN TV UG</h1><h2>YOUR WORLD, YOUR VOICE</h2><p class="muted">News · Sports · Music · Entertainment</p></header>
+<nav>
+<button onclick="show('home')">HOME</button><button onclick="show('channels')">CHANNELS</button>
+<button onclick="show('signup')">SIGN UP</button><button onclick="show('login')">LOGIN</button>
+<button class="alt" onclick="logout()">LOG OUT</button>
+</nav>
+<main>
+<div id="account" class="muted" style="text-align:center;margin-bottom:16px">Browsing as a guest</div>
+
+<section id="home" class="panel active">
+<h2>Welcome to EBN TV</h2><p class="muted">Explore our channel previews and programme categories. The videos below are sample demo footage, not live EBN broadcasts.</p>
+<div class="actions"><button onclick="show('channels')">EXPLORE CHANNELS</button><button class="alt" onclick="show('signup')">CREATE ACCOUNT</button></div>
+</section>
+
+<section id="signup" class="panel">
+<h2>Create your EBN account</h2><p class="muted">Enter your email. We will send a verification code to that address.</p>
+<div class="form">
+<label for="signupEmail">Email address</label><input id="signupEmail" type="email" placeholder="you@example.com" autocomplete="email">
+<button style="width:100%" onclick="requestCode('signup')">SEND SIGN-UP CODE</button>
+<label for="signupCode">6-digit verification code</label><input id="signupCode" inputmode="numeric" maxlength="6" placeholder="Enter code">
+<button style="width:100%" onclick="verifyCode('signup')">VERIFY & CREATE ACCOUNT</button>
+<div id="signupNote" class="note" role="status"></div>
+</div>
+</section>
+
+<section id="login" class="panel">
+<h2>Login to EBN</h2><p class="muted">A one-time sign-in code will be sent to your registered email.</p>
+<div class="form">
+<label for="loginEmail">Email address</label><input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email">
+<button style="width:100%" onclick="requestCode('login')">SEND LOGIN CODE</button>
+<label for="loginCode">6-digit login code</label><input id="loginCode" inputmode="numeric" maxlength="6" placeholder="Enter code">
+<button style="width:100%" onclick="verifyCode('login')">VERIFY & LOGIN</button>
+<div id="loginNote" class="note" role="status"></div>
+</div>
+</section>
+
+<section id="channels" class="panel">
+<h2>EBN Channels</h2>
+<p class="muted">Sample videos are included to demonstrate playback. Replace these with videos EBN owns or has permission to stream before publishing.</p>
+<div class="grid">
+<article class="card"><h3>EBN TV UG · Channel 227</h3><p class="muted">General entertainment and family viewing.</p>
+<video controls preload="none" poster="" aria-label="Sample EBN TV video"><source src="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">Your browser does not support video.</video>
+<p class="muted">Demo movie: Big Buck Bunny — sample open-licensed animation.</p></article>
+<article class="card"><h3>EBN SPORTS</h3><p class="muted">Football conversations, highlights and sports features.</p>
+<video controls preload="none" aria-label="Sample sports channel video"><source src="https://storage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4" type="video/mp4">Your browser does not support video.</video>
+<p class="muted">Demo footage: Elephants Dream. This is not a football match or live sports feed.</p></article>
+<article class="card"><h3>EBN MUSIC</h3><p class="muted">Music discovery and entertainment features.</p>
+<video controls preload="none" aria-label="Sample entertainment channel video"><source src="https://storage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4" type="video/mp4">Your browser does not support video.</video>
+<p class="muted">Demo movie: Sintel — sample open-licensed animation.</p></article>
+</div>
+</section>
+</main>
+<footer>ELIAS BROADCASTING NETWORK · EBN TV UG · Channel 227<br>Website prototype</footer>
+<script>
+function show(id){document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active')}
+function note(kind,msg){const el=document.getElementById(kind+'Note');el.textContent=msg;el.classList.add('show')}
+async function requestCode(kind){
+ const email=document.getElementById(kind+'Email').value.trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){note(kind,'Please enter a valid email address.');return}
+ try{
+  const r=await fetch('/api/'+kind+'/request-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email})});
+  const data=await r.json();if(!r.ok)throw new Error(data.error||'Could not send code.');
+  note(kind,data.message||'Check your email for the code.');
+ }catch(e){note(kind,e.message+' Make sure the EBN server is running and email settings are configured.')}
+}
+async function verifyCode(kind){
+ const email=document.getElementById(kind+'Email').value.trim(),code=document.getElementById(kind+'Code').value.trim();
+ if(!email||!/^\d{6}$/.test(code)){note(kind,'Enter your email and the six-digit code.');return}
+ try{
+  const r=await fetch('/api/'+kind+'/verify-code',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,code})});
+  const data=await r.json();if(!r.ok)throw new Error(data.error||'Verification failed.');
+  if(data.token){localStorage.setItem('ebnToken',data.token);localStorage.setItem('ebnEmail',data.email)}
+  note(kind,data.message||'Success.');
+  updateAccount();show('home');
+ }catch(e){note(kind,e.message)}
+}
+function updateAccount(){const email=localStorage.getItem('ebnEmail');document.getElementById('account').textContent=email?'Signed in as '+email:'Browsing as a guest'}
+async function logout(){const token=localStorage.getItem('ebnToken');if(token){try{await fetch('/api/logout',{method:'POST',headers:{Authorization:'Bearer '+token}})}catch(e){}}
+ localStorage.removeItem('ebnToken');localStorage.removeItem('ebnEmail');updateAccount();show('home')}
+updateAccount();
+</script>
+</body>
+</html>
