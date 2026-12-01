@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<!-- saved from url=(0060)file:///C:/Users/HAVANNAH/Desktop/EBN_TV_UG_Fresh_index.html -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="EBN TV UG — Elias Broadcasting Network">
+  <title>EBN TV UG | Official Broadcasting Website</title>
+  <style>
+    :root{--gold:#d5af37;--gold2:#f5d76e;--black:#080808;--panel:#171717;--muted:#bcbcbc;--line:rgba(213,175,55,.4)}
+    *{box-sizing:border-box}
+    body{margin:0;min-height:100vh;background:radial-gradient(circle at top,#30270d 0,#111 42%,var(--black) 78%);color:#f5f5f5;font-family:Arial,Helvetica,sans-serif}
+    header{text-align:center;padding:38px 18px 22px}
+    .brand{display:inline-block;border:1px solid var(--gold);border-radius:30px;padding:8px 17px;color:var(--gold2);font-size:12px;font-weight:bold;letter-spacing:3px}
+    h1{margin:14px 0 5px;color:var(--gold2);font-size:clamp(38px,7vw,62px);letter-spacing:2px}
+    h2{color:var(--gold);margin:8px 0 12px}
+    .tagline{color:#ddd;letter-spacing:1px}
+    nav{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;padding:0 12px 22px}
+    main{width:min(1000px,94%);margin:auto}
+    .screen{display:none;background:rgba(23,23,23,.97);border:1px solid var(--line);border-radius:17px;padding:25px;margin-bottom:30px;box-shadow:0 15px 40px #0008}
+    .screen.active{display:block}
+    button,input,select{font:inherit;border-radius:8px;padding:12px 14px}
+    button{border:1px solid var(--gold2);background:linear-gradient(90deg,#9d7410,#f2d35c);color:#111;font-weight:bold;cursor:pointer}
+    button:hover{filter:brightness(1.1)}
+    button.secondary{background:transparent;color:var(--gold2);border-color:var(--gold)}
+    nav button{padding:10px 15px}
+    input{width:100%;background:#0c0c0c;border:1px solid var(--gold);color:white;margin:7px 0 14px}
+    label{display:block;text-align:left;color:var(--gold2);font-weight:bold;margin-top:12px}
+    .form{max-width:460px;margin:18px auto}
+    .form button{width:100%;margin:5px 0}
+    .muted,.intro{color:var(--muted);line-height:1.55}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:15px;margin-top:20px}
+    .card{background:#101010;border:1px solid #66531b;border-radius:12px;padding:16px;text-align:left}
+    .card h3{color:var(--gold2);margin:0 0 8px}
+    .card p{color:var(--muted);line-height:1.5}
+    .channel-label{color:var(--gold2);font-size:11px;letter-spacing:1px;border:1px solid #8d7428;border-radius:20px;padding:5px 9px;display:inline-block;margin-bottom:10px}
+    video{width:100%;aspect-ratio:16/9;background:#000;border-radius:8px;margin:8px 0}
+    .notice{display:none;padding:12px;margin:12px 0;border:1px solid var(--gold);border-radius:8px;color:var(--gold2);line-height:1.5;overflow-wrap:anywhere}
+    .notice.show{display:block}
+    .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+    .actions button{flex:1;min-width:170px}
+    .account{text-align:center;color:var(--gold2);margin:0 auto 15px;font-size:14px}
+    footer{text-align:center;color:#999;font-size:13px;line-height:1.8;padding:24px 15px 35px}
+    @media(max-width:520px){.screen{padding:18px}nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}nav button{width:100%}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="brand">ELIAS BROADCASTING NETWORK</div>
+  <h1>EBN TV UG</h1>
+  <h2>YOUR WORLD, YOUR VOICE</h2>
+  <p class="tagline">NEWS · SPORTS · ENTERTAINMENT · LIFESTYLE</p>
+</header>
+
+<nav aria-label="Main navigation">
+  <button onclick="showScreen('home')">HOME</button>
+  <button onclick="showScreen('channels')">CHANNELS</button>
+  <button onclick="showScreen('programmes')">PROGRAMMES</button>
+  <button onclick="showScreen('signup')">SIGN UP</button>
+  <button onclick="showScreen('login')">LOGIN</button>
+  <button class="secondary" onclick="showScreen('about')">ABOUT</button>
+</nav>
+
+<main>
+  <div id="accountBar" class="account">Browsing as a guest</div>
+
+  <section id="home" class="screen active">
+    <h2>WELCOME TO EBN TV</h2>
+    <p class="intro">Welcome to Elias Broadcasting Network. Discover our channels, explore programmes and enjoy video previews.</p>
+    <div class="actions">
+      <button onclick="showScreen('channels')">WATCH CHANNELS</button>
+      <button onclick="showScreen('programmes')">PROGRAMME GUIDE</button>
+      <button class="secondary" onclick="showScreen('signup')">CREATE AN ACCOUNT</button>
+    </div>
+    <p class="muted">EBN TV UG · Channel 227</p>
+  </section>
+
+  <section id="signup" class="screen">
+    <h2>CREATE YOUR EBN ACCOUNT</h2>
+    <p class="intro">Register with your email address. We will send a verification code to your inbox.</p>
+    <div class="form">
+      <label for="signupEmail">Email address</label>
+      <input id="signupEmail" type="email" placeholder="you@example.com" autocomplete="email">
+      <button onclick="requestCode('signup')">SEND SIGN-UP CODE</button>
+      <label for="signupCode">Six-digit verification code</label>
+      <input id="signupCode" inputmode="numeric" maxlength="6" placeholder="Enter the code from your email" autocomplete="one-time-code">
+      <button onclick="verifyCode('signup')">VERIFY &amp; CREATE ACCOUNT</button>
+      <div id="signupNotice" class="notice show" aria-live="polite">Failed to fetch Make sure the EBN server is running and email settings are configured.</div>
+      <p class="muted">Already registered? <a href="file:///C:/Users/HAVANNAH/Desktop/EBN_TV_UG_Fresh_index.html#" onclick="showScreen('login');return false" style="color:var(--gold2)">Log in here</a>.</p>
+    </div>
+  </section>
+
+  <section id="login" class="screen">
+    <h2>LOGIN TO EBN TV</h2>
+    <p class="intro">Enter the email address you registered with and verify your one-time code.</p>
+    <div class="form">
+      <label for="loginEmail">Email address</label>
+      <input id="loginEmail" type="email" placeholder="you@example.com" autocomplete="email">
+      <button onclick="requestCode('login')">SEND LOGIN CODE</button>
+      <label for="loginCode">Six-digit login code</label>
+      <input id="loginCode" inputmode="numeric" maxlength="6" placeholder="Enter the code from your email" autocomplete="one-time-code">
+      <button onclick="verifyCode('login')">VERIFY &amp; LOGIN</button>
+      <div id="loginNotice" class="notice show" aria-live="polite">Enter a valid email address and the six-digit code.</div>
+      <p class="muted">New to EBN? <a href="file:///C:/Users/HAVANNAH/Desktop/EBN_TV_UG_Fresh_index.html#" onclick="showScreen('signup');return false" style="color:var(--gold2)">Create an account</a>.</p>
+    </div>
+  </section>
+
+  <section id="channels" class="screen">
+    <h2>OUR CHANNELS</h2>
+    <p class="intro">Select a channel and watch its available video preview. These are sample videos, not live EBN broadcasts.</p>
+    <div class="grid">
+      <article class="card">
+        <span class="channel-label">CHANNEL 227</span><h3>EBN TV UG</h3>
+        <p>General entertainment, lifestyle, family programmes and local stories.</p>
+        <video controls="" preload="none"><source src="https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" type="video/mp4">Your browser does not support video.</video>
+        <p class="muted">Sample animation video preview.</p>
+      </article>
+      <article class="card">
+        <span class="channel-label">SPORTS</span><h3>EBN SPORTS</h3>
+        <p>Football discussions, sports features, match analysis and highlights.</p>
+        <video controls="" preload="none"><source src="https://storage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4" type="video/mp4">Your browser does not support video.</video>
+        <p class="muted">Sample video only — not a football match or live sports feed.</p>
+      </article>
+      <article class="card">
+        <span class="channel-label">MUSIC &amp; ENTERTAINMENT</span><h3>EBN MUSIC</h3>
+        <p>Music discovery, artist features and entertainment programmes.</p>
+        <video controls="" preload="none"><source src="https://storage.googleapis.com/gtv-videos-bucket/sample/Sintel.mp4" type="video/mp4">Your browser does not support video.</video>
+        <p class="muted">Sample animation video preview.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="programmes" class="screen">
+    <h2>EBN PROGRAMME GUIDE</h2>
+    <p class="intro">Explore the programmes planned for EBN TV UG.</p>
+    <div class="grid">
+      <article class="card"><h3>Good Morning Uganda</h3><p>Morning conversation, headlines and useful information.</p></article>
+      <article class="card"><h3>High School Empire</h3><p>Youth stories, school life and student talent.</p></article>
+      <article class="card"><h3>Lifestyle Show</h3><p>Fashion, culture and lifestyle features.</p></article>
+      <article class="card"><h3>LIVE Mass</h3><p>A planned religious programme. No live stream is connected yet.</p></article>
+      <article class="card"><h3>Lunch Time Request</h3><p>Music requests and entertainment during the day.</p></article>
+      <article class="card"><h3>RSL Highlight Show</h3><p>Football highlights, discussions and match reactions.</p></article>
+      <article class="card"><h3>Music Festive</h3><p>A music and entertainment programme.</p></article>
+      <article class="card"><h3>Day Curtains</h3><p>A wrap-up of the day's stories and entertainment.</p></article>
+    </div>
+  </section>
+
+  <section id="about" class="screen">
+    <h2>ABOUT EBN</h2>
+    <p><strong>EBN TV UG</strong> means Elias Broadcasting Network.</p>
+    <p class="intro">A Ugandan broadcasting brand concept focused on news, sports, entertainment and lifestyle.</p>
+    <p class="muted">This website includes sample video previews. A real TV channel requires broadcast rights, a live video source and suitable hosting.</p>
+  </section>
+</main>
+
+<footer>
+  <strong>ELIAS BROADCASTING NETWORK</strong><br>
+  EliNet Media Group · EBN TV UG · Channel 227<br>
+  Your World, Your Voice
+</footer>
+
+<script>
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(function(screen) {
+      screen.classList.remove('active');
+    });
+    const selected = document.getElementById(id);
+    if (selected) selected.classList.add('active');
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  function showNotice(kind, message) {
+    const box = document.getElementById(kind + 'Notice');
+    box.textContent = message;
+    box.classList.add('show');
+  }
+
+  async function requestCode(kind) {
+    const email = document.getElementById(kind + 'Email').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      showNotice(kind, 'Please enter a valid email address.');
+      return;
+    }
+    try {
+      const response = await fetch('/api/' + kind + '/request-code', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({email: email})
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'Unable to send verification code.');
+      showNotice(kind, result.message || 'A verification code has been sent to your email.');
+    } catch (error) {
+      showNotice(kind, error.message + ' Make sure the EBN server is running and email settings are configured.');
+    }
+  }
+
+  async function verifyCode(kind) {
+    const email = document.getElementById(kind + 'Email').value.trim();
+    const code = document.getElementById(kind + 'Code').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !/^\d{6}$/.test(code)) {
+      showNotice(kind, 'Enter a valid email address and the six-digit code.');
+      return;
+    }
+    try {
+      const response = await fetch('/api/' + kind + '/verify-code', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({email: email, code: code})
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'Verification failed.');
+      if (result.token) {
+        localStorage.setItem('ebnToken', result.token);
+        localStorage.setItem('ebnEmail', result.email || email);
+      }
+      updateAccountBar();
+      showNotice(kind, result.message || 'Your account is ready.');
+      showScreen('home');
+    } catch (error) {
+      showNotice(kind, error.message);
+    }
+  }
+
+  function updateAccountBar() {
+    const email = localStorage.getItem('ebnEmail');
+    const bar = document.getElementById('accountBar');
+    if (email) {
+      bar.textContent = 'Signed in as ' + email + ' · ';
+      const logoutButton = document.createElement('button');
+      logoutButton.className = 'secondary';
+      logoutButton.textContent = 'LOG OUT';
+      logoutButton.style.padding = '5px 10px';
+      logoutButton.onclick = logout;
+      bar.appendChild(logoutButton);
+    } else {
+      bar.textContent = 'Browsing as a guest';
+    }
+  }
+
+  async function logout() {
+    const token = localStorage.getItem('ebnToken');
+    if (token) {
+      try {
+        await fetch('/api/logout', {method:'POST', headers:{'Authorization':'Bearer ' + token}});
+      } catch (error) {
+        // Local sign-out still works if the server is temporarily unavailable.
+      }
+    }
+    localStorage.removeItem('ebnToken');
+    localStorage.removeItem('ebnEmail');
+    updateAccountBar();
+    showScreen('home');
+  }
+
+  updateAccountBar();
+</script>
+
+
+</body></html>
